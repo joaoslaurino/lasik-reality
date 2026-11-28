@@ -169,4 +169,6 @@ Suggestions, corrections and sources are welcome. Please [open an issue](https:/
 - **Code:** [MIT License](LICENSE). You are free to reuse the source code.
 - **Content:** [CC BY-NC 4.0](LICENSE-CONTENT.md). Texts, the personal story and original images may be shared and adapted with credit, for non-commercial purposes only.
 
+- **Name and logo:** the "LASIK Reality" name and logo are not covered by either license. All rights reserved.
+
 Third-party images and materials keep their own licenses, as credited where they appear.
