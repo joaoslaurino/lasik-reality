@@ -1,11 +1,19 @@
 <p align="center">
-  <img src="img/LASIKReality.png" alt="LASIK Reality" width="360" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="img/logo-white.png" />
+    <source media="(prefers-color-scheme: light)" srcset="img/logo-navy.png" />
+    <img src="img/logo-navy.png" alt="LASIK Reality" width="220" />
+  </picture>
 </p>
 
 <p align="center"><strong>Exposing the reality of refractive surgery and fighting misinformation.</strong></p>
 
 <p align="center">
-  English · Português (Brasil)
+  <img src="https://img.shields.io/badge/languages-EN%20%7C%20PT--BR-1a3a5c" alt="Languages: English and Portuguese" />
+  <img src="https://img.shields.io/badge/Next.js-16-000000?logo=nextdotjs" alt="Next.js 16" />
+  <img src="https://img.shields.io/badge/code-MIT-2ea44f" alt="Code license: MIT" />
+  <img src="https://img.shields.io/badge/content-CC%20BY--NC%204.0-ef9421" alt="Content license: CC BY-NC 4.0" />
+  <img src="https://img.shields.io/badge/status-in%20development-orange" alt="Status: in development" />
 </p>
 
 ---
