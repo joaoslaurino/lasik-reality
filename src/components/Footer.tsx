@@ -28,7 +28,7 @@ export default function Footer() {
             <Image src="/logo-white.png" alt="LASIK Reality" width={88} height={70} />
           </Link>
           <nav className="flex flex-wrap justify-center gap-x-5 gap-y-2">
-            {links[lang].map(({ href, label }) => (
+            {[...links[lang], { href: "/glossary", label: lang === "pt" ? "Glossário" : "Glossary" }].map(({ href, label }) => (
               <Link key={href} href={href} className="text-sm text-blue-200 hover:text-white transition-colors">
                 {label}
               </Link>

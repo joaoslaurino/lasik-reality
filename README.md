@@ -1,24 +1,164 @@
-Exposing the reality of refractive surgery and fighting misinformation.
+<p align="center">
+  <img src="img/LASIKReality.png" alt="LASIK Reality" width="360" />
+</p>
 
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+<p align="center"><strong>Exposing the reality of refractive surgery and fighting misinformation.</strong></p>
 
-## Getting Started
+<p align="center">
+  English · Português (Brasil)
+</p>
 
-First, run the development server:
+---
+
+## About
+
+**LASIK Reality** is a bilingual (English / Brazilian Portuguese) website about the side of LASIK surgery that rarely comes up in a pre-operative consultation: complications that can last for years, such as halos, starbursts, chronic dry eye, corneal ectasia and persistent pain.
+
+The project was started by a LASIK patient living with post-operative complications. It combines that personal account with information drawn from reliable sources, so that anyone considering the procedure can make a **truly informed decision**.
+
+## Goals
+
+- **Inform.** Explain what LASIK is, what can go wrong and how often, in plain language for non-specialists.
+- **Show, not just tell.** Help readers *see* what post-LASIK vision can look like, through interactive simulations and images.
+- **Fight misinformation.** Balance marketing claims ("quick, painless, risk-free") with sourced facts.
+- **Support patients.** Give people already dealing with complications a place to recognise their symptoms, find treatment options and know they are not alone.
+- **Prepare future patients.** Offer practical tools, such as a printable list of questions to ask a surgeon.
+
+> [!IMPORTANT]
+> This site shares personal experience and research. **It is not medical advice.** Always consult a qualified eye-care professional.
+
+## Features
+
+- **English and Portuguese** with separate URLs (`/en/…`, `/pt/…`). The language is picked from the reader's saved choice or browser settings.
+- **Interactive night-vision simulator.** Drag to compare normal vision with halos, starbursts and double vision, drawn entirely in SVG.
+- **Glossary with inline explanations.** Medical terms in the text show a plain-language definition on hover or tap, plus a full glossary page.
+- **Dark mode** with a deliberately dim palette, for light-sensitive readers.
+- **FAQ** accordion and a printable **"questions to ask your surgeon"** checklist.
+- **Pages:** My Story · Complications · Treatments · Images · Links · Contact · Glossary.
+- **Responsive and accessible.** Mobile menu, keyboard-friendly components and reduced-motion support.
+
+## Project status
+
+🚧 **In development: structure and design phase.**
+
+The layout, pages and interactive features are being built first. Most text is still **placeholder content** (shown as dashed boxes on the site). Before the site goes live, every piece of information will be written and **verified one by one** against reliable sources.
+
+## Getting started
+
+### Prerequisites
+
+- [Node.js](https://nodejs.org/) **20.9 or later**
+- npm (bundled with Node.js)
+
+### Run locally
 
 ```bash
+git clone https://github.com/joaoslaurino/lasik-reality.git
+cd lasik-reality
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000). You will be redirected to `/en` or `/pt` depending on your browser language.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Command         | Description                              |
+| --------------- | ---------------------------------------- |
+| `npm run dev`   | Start the development server             |
+| `npm run build` | Create a production build                |
+| `npm run start` | Serve the production build               |
+| `npm run lint`  | Run ESLint                               |
 
+## Tech stack
+
+- [Next.js 16](https://nextjs.org/) (App Router) and [React 19](https://react.dev/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Tailwind CSS 4](https://tailwindcss.com/)
+- Fonts via `next/font` (Google Fonts)
+- No UI or animation libraries: icons, simulator and animations are plain SVG and CSS
+
+## Project structure
+
+```
+src/
+├── app/
+│   ├── [lang]/            # Every page, under /en or /pt
+│   │   ├── layout.tsx     # Root layout: <html lang>, theme, navbar, footer
+│   │   ├── page.tsx       # Homepage
+│   │   ├── my-story/  complications/  treatments/
+│   │   ├── images/  links/  contact/  glossary/
+│   ├── globals.css        # Theme colours (light/dark), fonts, animations
+│   ├── fonts.ts           # Font loading
+│   └── icon.png           # Favicon
+├── components/            # Navbar, Footer, simulator, FAQ, glossary terms, …
+├── contexts/              # Language context
+├── data/                  # Content shared across pages (complications, FAQ, glossary)
+├── i18n.ts                # Supported languages and path helpers
+└── proxy.ts               # Redirects un-prefixed URLs to /en or /pt
+public/                    # Static files (logos, images)
+```
+
+## Working on the site
+
+### Languages
+
+- **Text:** every page keeps its text in a `content = { en: {…}, pt: {…} }` object at the top of the file. Always update both languages.
+- **Internal links:** import `Link` from `@/components/LangLink` and write paths without a language (`href="/my-story"`). The `/en` or `/pt` prefix is added automatically.
+
+### Placeholders
+
+- **Marking pending content:** wrap it in `<Placeholder>` (from `@/components/PageParts`).
+- **Finding what is left:** search the codebase for `<Placeholder` and for `[` placeholders in the `data/` files.
+
+### Glossary terms
+
+- **Adding a term:** add it to `src/data/glossary.ts`.
+- **Using it in text:** in any content string, write `[[id]]` or `[[id|text to show]]`, for example:
+
+  ```ts
+  "reshapes the [[cornea]] with an [[excimer-laser|excimer laser]]"
+  ```
+
+- **Rendering:** strings rendered with `<RichText text={…} />` turn these into terms with an inline explanation.
+
+### Colours and dark mode
+
+- **Use the semantic colours** (`bg-page`, `bg-surface`, `text-ink`, `text-muted`, `text-subtle`, `border-line`, `text-brand-ink`, `bg-brand`) instead of fixed greys. Both themes then work automatically.
+- **Defining or adjusting colours:** this is done in `src/app/globals.css`.
+
+### Images
+
+- **Location:** put images in `public/` (for example `public/images/`).
+- **Licences:** only use images you own, public-domain or Creative Commons images, or images used with written permission. Record the **source, author and licence** of every image so it can be checked before launch.
+
+## Content principles
+
+1. **Accuracy first.** Every claim must come from a reliable, citable source. Sources are tracked internally, even when not displayed.
+2. **Plain language.** Write for readers with no medical background, and explain technical terms through the glossary.
+3. **Honest, not alarmist.** The aim is informed consent, not fear.
+4. **Respect for privacy.** Personal data is removed from exams and images, and other patients' stories are shared only with their permission.
+
+## Roadmap
+
+- [ ] Myths vs. facts section
+- [ ] Share buttons (WhatsApp, social media)
+- [ ] Font size control for low-vision readers
+- [ ] Patient stories page
+- [ ] Simulator based on real night-time photographs
+- [ ] Real images of complications (with clear licensing)
+- [ ] Working contact form
+- [ ] Social sharing preview image
+- [ ] Write and verify all content
+- [ ] Deploy
+
+## Contributing
+
+Suggestions, corrections and sources are welcome. Please [open an issue](https://github.com/joaoslaurino/lasik-reality/issues). Corrections backed by a reliable source are especially appreciated.
+
+## License
+
+- **Code:** [MIT License](LICENSE). You are free to reuse the source code.
+- **Content:** [CC BY-NC 4.0](LICENSE-CONTENT.md). Texts, the personal story and original images may be shared and adapted with credit, for non-commercial purposes only.
+
+Third-party images and materials keep their own licenses, as credited where they appear.

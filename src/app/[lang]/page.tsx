@@ -6,6 +6,8 @@ import { complications } from "@/data/complications";
 import { ComplicationIcon } from "@/components/Icons";
 import NightVisionSimulator from "@/components/NightVisionSimulator";
 import SurgeonQuestions from "@/components/SurgeonQuestions";
+import Faq from "@/components/Faq";
+import { RichText } from "@/components/Term";
 import Reveal from "@/components/Reveal";
 
 const content = {
@@ -24,7 +26,7 @@ const content = {
     },
     what: {
       heading: "What is LASIK?",
-      body: "LASIK (Laser-Assisted In Situ Keratomileusis) is a refractive surgery that uses an excimer laser to reshape the cornea and correct vision problems such as myopia, hyperopia and astigmatism. It is marketed as a quick, painless procedure with a fast recovery — but the full picture is more complex.",
+      body: "LASIK (Laser-Assisted In Situ Keratomileusis) is a [[refractive-surgery|refractive surgery]] that uses an [[excimer-laser|excimer laser]] to reshape the [[cornea]] and correct vision problems such as [[myopia]], [[hyperopia]] and [[astigmatism]]. It is marketed as a quick, painless procedure with a fast recovery — but the full picture is more complex.",
       stats: [
         { value: "700 000+", label: "procedures per year in the US alone" },
         { value: "~20%", label: "of patients report persistent symptoms" },
@@ -62,7 +64,8 @@ const content = {
     },
     aberrations: {
       heading: "What Patients See After LASIK",
-      body: "These simulations show common visual disturbances reported after LASIK surgery. Many surgeons do not share these images during pre-operative consultations.",    },
+      body: "These simulations show common visual disturbances reported after LASIK surgery. Many surgeons do not share these images during pre-operative consultations.",
+    },
     story: {
       heading: "My Experience",
       body: "I was never warned about most of what you will find on this site. This is my attempt to document the reality of life after LASIK, so others can make a truly informed decision before it is too late.",
@@ -84,7 +87,7 @@ const content = {
     },
     what: {
       heading: "O que é o LASIK?",
-      body: "O LASIK (Ceratomileuse In Situ Assistida por Laser) é uma cirurgia refrativa que usa um laser excimer para remodelar a córnea e corrigir problemas de visão como miopia, hipermetropia e astigmatismo. É comercializado como um procedimento rápido, indolor e com recuperação rápida — mas a realidade é mais complexa.",
+      body: "O LASIK (Ceratomileuse In Situ Assistida por Laser) é uma [[refractive-surgery|cirurgia refrativa]] que usa um [[excimer-laser|laser excimer]] para remodelar a [[cornea|córnea]] e corrigir problemas de visão como [[myopia|miopia]], [[hyperopia|hipermetropia]] e [[astigmatism|astigmatismo]]. É comercializado como um procedimento rápido, indolor e com recuperação rápida — mas a realidade é mais complexa.",
       stats: [
         { value: "700 000+", label: "procedimentos por ano só nos EUA" },
         { value: "~5%", label: "dos pacientes relatam complicações significativas" },
@@ -122,7 +125,8 @@ const content = {
     },
     aberrations: {
       heading: "O que os Pacientes Veem Após o LASIK",
-      body: "Estas simulações mostram distúrbios visuais comuns relatados após a cirurgia LASIK. Muitos cirurgiões não mostram essas imagens durante as consultas pré-operatórias.",    },
+      body: "Estas simulações mostram distúrbios visuais comuns relatados após a cirurgia LASIK. Muitos cirurgiões não mostram essas imagens durante as consultas pré-operatórias.",
+    },
     story: {
       heading: "Minha Experiência",
       body: "Nunca fui avisado sobre a maior parte do que você encontrará neste site. Esta é minha tentativa de documentar a realidade da vida após o LASIK, para que outros possam tomar uma decisão verdadeiramente informada antes que seja tarde demais.",
@@ -196,7 +200,9 @@ export default function Home() {
       <section className="bg-surface/60 py-16">
         <Reveal className="max-w-3xl mx-auto px-6">
           <h2 className="text-3xl font-bold text-ink mb-4">{t.what.heading}</h2>
-          <p className="text-lg text-muted leading-relaxed mb-10">{t.what.body}</p>
+          <p className="text-lg text-muted leading-relaxed mb-10">
+            <RichText text={t.what.body} />
+          </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
             {t.what.stats.map((s) => (
               <div key={s.label} className="bg-brand text-white rounded-xl p-6 text-center">
@@ -245,15 +251,22 @@ export default function Home() {
         </Reveal>
       </section>
 
-      {/* Questions to ask your surgeon */}
+      {/* FAQ */}
       <section className="py-16">
+        <Reveal className="max-w-3xl mx-auto px-6">
+          <Faq />
+        </Reveal>
+      </section>
+
+      {/* Questions to ask your surgeon */}
+      <section className="bg-surface/60 py-16">
         <Reveal className="max-w-3xl mx-auto px-6">
           <SurgeonQuestions />
         </Reveal>
       </section>
 
       {/* My Experience teaser */}
-      <section className="bg-surface/60 py-16">
+      <section className="py-16">
         <Reveal className="max-w-3xl mx-auto px-6">
           <h2 className="text-3xl font-bold text-ink mb-4">{t.story.heading}</h2>
           <p className="text-lg text-muted leading-relaxed mb-6">{t.story.body}</p>
