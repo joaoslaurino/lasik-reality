@@ -1,10 +1,151 @@
 @import "tailwindcss";
 
+/* ---------- Theme (light / dark) ----------
+ * Dark mode is toggled by the .dark class on <html> (set before paint by the script in layout.tsx).
+ * Use the semantic colours below (bg-page, text-ink, …) instead of fixed greys so both themes work.
+ * Dark palette is deliberately dim (no pure white) for light-sensitive readers. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --page: #eef2f7;
+  --surface: #ffffff;
+  --ink: #111827;
+  --muted: #4b5563;
+  --subtle: #9ca3af;
+  --line: #e5e7eb;
+  --slot: #e5e7eb;
+  --brand-ink: #1a3a5c;
+  color-scheme: light;
+}
+.dark {
+  --page: #0a111c;
+  --surface: #121c2b;
+  --ink: #d6dee8;
+  --muted: #9aa8b8;
+  --subtle: #6b7a8c;
+  --line: #223047;
+  --slot: #1a2537;
+  --brand-ink: #8db4de;
+  color-scheme: dark;
+}
+
+/* ---------- Fonts ----------
+ * Headings and body use two variables so the pairing can be swapped in one place.
+ * TEMPORARY: data-font pairings exist for the FontTester; keep only the chosen one later. */
+:root,
+html[data-font="a"] {
+  --font-heading-current: var(--font-fraunces);
+  --font-body-current: var(--font-geist);
+}
+html[data-font="b"] {
+  --font-heading-current: var(--font-playfair);
+  --font-body-current: var(--font-inter);
+}
+html[data-font="c"] {
+  --font-heading-current: var(--font-lora);
+  --font-body-current: var(--font-source-sans);
+}
+html[data-font="d"] {
+  --font-heading-current: var(--font-source-serif);
+  --font-body-current: var(--font-source-sans);
+}
+html[data-font="e"] {
+  --font-heading-current: var(--font-geist);
+  --font-body-current: var(--font-geist);
+}
+
 @theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body-current), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-heading-current), ui-serif, Georgia, serif;
+
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-subtle: var(--subtle);
+  --color-line: var(--line);
+  --color-slot: var(--slot);
+  --color-brand: #1a3a5c;
+  --color-brand-dark: #14304d;
+  /* Brand colour for text/borders on the page background (lighter in dark mode for contrast). */
+  --color-brand-ink: var(--brand-ink);
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+h1,
+h2,
+h3,
+blockquote {
+  font-family: var(--font-heading);
+}
+
+/* ---------- Scroll reveal ----------
+ * Elements with .reveal fade/slide in once visible (toggled by <Reveal>).
+ * Pure CSS transition — no animation library. Disabled for reduced-motion users. */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------- Print ----------
+ * On pages containing a .print-area (e.g. the surgeon questions), print only that block, in light colours. */
+@media print {
+  .dark {
+    --page: #ffffff;
+    --surface: #ffffff;
+    --ink: #111827;
+    --muted: #4b5563;
+    --subtle: #6b7280;
+    --line: #d1d5db;
+    --brand-ink: #1a3a5c;
+  }
+  body:has(.print-area) * {
+    visibility: hidden;
+  }
+  body:has(.print-area) .print-area,
+  body:has(.print-area) .print-area * {
+    visibility: visible;
+  }
+  .print-area {
+    position: absolute;
+    inset: 0 0 auto 0;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* ---------- Hero night-sky lights ----------
+ * Placeholder background (blurred city lights) until a real photo is chosen. */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.55; }
+  50% { opacity: 1; }
+}
+.hero-light {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(18px);
+  animation: twinkle 6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-light { animation: none; }
 }
