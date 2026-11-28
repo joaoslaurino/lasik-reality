@@ -5,6 +5,9 @@ import { useLang } from "@/contexts/LanguageContext";
 import { complications } from "@/data/complications";
 import { PageHeader, Section, Placeholder, Disclaimer } from "@/components/PageParts";
 import { ComplicationIcon } from "@/components/Icons";
+import ReadingProgress from "@/components/ReadingProgress";
+import Toc from "@/components/Toc";
+import ShareButtons from "@/components/ShareButtons";
 
 const content = {
   en: {
@@ -35,6 +38,8 @@ export default function Treatments() {
 
   return (
     <>
+      <ReadingProgress />
+      <Toc items={complications.map((c) => ({ id: c.id, label: c.name[lang] }))} />
       <PageHeader title={t.title} intro={t.intro} />
 
       <Section>
@@ -67,6 +72,10 @@ export default function Treatments() {
           </Link>
         </Section>
       ))}
+
+      <Section>
+        <ShareButtons />
+      </Section>
     </>
   );
 }

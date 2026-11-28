@@ -3,7 +3,7 @@
 import { useLang } from "@/contexts/LanguageContext";
 
 /**
- * Light/dark toggle. The initial theme is applied before paint by themeScript (layout.tsx),
+ * Light/dark toggle. The initial theme is applied before paint by preferencesScript (src/lib/preferences.ts),
  * so this component holds no state: the icon shown is switched purely with the `dark:` CSS variant.
  */
 export default function ThemeToggle() {
@@ -38,6 +38,3 @@ export default function ThemeToggle() {
     </button>
   );
 }
-
-/** Runs before paint: saved choice, otherwise the OS preference. */
-export const themeScript = `(function(){try{var t=localStorage.getItem('theme');var d=t?t==='dark':window.matchMedia('(prefers-color-scheme: dark)').matches;if(d)document.documentElement.classList.add('dark');}catch(e){}})();`;

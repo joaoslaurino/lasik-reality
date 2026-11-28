@@ -6,7 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "sources": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON scripts/check-sources.mjs"
   },
   "dependencies": {
     "next": "16.2.3",

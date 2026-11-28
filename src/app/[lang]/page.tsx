@@ -254,7 +254,7 @@ export default function Home() {
       {/* FAQ */}
       <section className="py-16">
         <Reveal className="max-w-3xl mx-auto px-6">
-          <Faq />
+          <Faq limit={4} />
         </Reveal>
       </section>
 

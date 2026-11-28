@@ -40,9 +40,16 @@ The project was started by a LASIK patient living with post-operative complicati
 - **English and Portuguese** with separate URLs (`/en/…`, `/pt/…`). The language is picked from the reader's saved choice or browser settings.
 - **Interactive night-vision simulator.** Drag to compare normal vision with halos, starbursts and double vision, drawn entirely in SVG.
 - **Glossary with inline explanations.** Medical terms in the text show a plain-language definition on hover or tap, plus a full glossary page.
-- **Dark mode** with a deliberately dim palette, for light-sensitive readers.
-- **FAQ** accordion and a printable **"questions to ask your surgeon"** checklist.
-- **Pages:** My Story · Complications · Treatments · Images · Links · Contact · Glossary.
+- **Reading comfort.** A deliberately dim dark mode for light-sensitive readers and a text-size control for low-vision readers. Both are remembered.
+- **Patient stories.** Accounts from other patients, each published only with their written consent.
+- **Long-page helpers.** Reading progress bar, an "on this page" index, a back-to-top button and share buttons.
+- **FAQ** and a printable **"questions to ask your surgeon"** checklist.
+- **Pages:**
+  - Learn: Complications, Treatments, Images, Glossary
+  - Stories: My Story, Patient Stories
+  - Resources: FAQ, Links
+  - About and Contact (working contact form)
+- **Search-engine ready.** Per-page titles and descriptions, sitemap, robots.txt and language alternates.
 - **Responsive and accessible.** Mobile menu, keyboard-friendly components and reduced-motion support.
 
 ## Project status
@@ -77,6 +84,16 @@ Open [http://localhost:3000](http://localhost:3000). You will be redirected to `
 | `npm run build` | Create a production build                |
 | `npm run start` | Serve the production build               |
 | `npm run lint`  | Run ESLint                               |
+| `npm run sources` | Fact-checking report: claims still needing a source or verification (`-- --strict` fails if any) |
+
+### Environment variables
+
+Copy `.env.example` to `.env.local` and fill in:
+
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Public URL of the deployed site (sitemap, robots.txt, share metadata). Not needed locally. |
+| `NEXT_PUBLIC_WEB3FORMS_KEY` | Access key from [Web3Forms](https://web3forms.com) for the contact form. Without it, the form shows a "not connected" notice. |
 
 ## Tech stack
 
@@ -91,20 +108,28 @@ Open [http://localhost:3000](http://localhost:3000). You will be redirected to `
 ```
 src/
 ├── app/
-│   ├── [lang]/            # Every page, under /en or /pt
-│   │   ├── layout.tsx     # Root layout: <html lang>, theme, navbar, footer
-│   │   ├── page.tsx       # Homepage
-│   │   ├── my-story/  complications/  treatments/
-│   │   ├── images/  links/  contact/  glossary/
-│   ├── globals.css        # Theme colours (light/dark), fonts, animations
-│   ├── fonts.ts           # Font loading
-│   └── icon.png           # Favicon
-├── components/            # Navbar, Footer, simulator, FAQ, glossary terms, …
-├── contexts/              # Language context
-├── data/                  # Content shared across pages (complications, FAQ, glossary)
-├── i18n.ts                # Supported languages and path helpers
-└── proxy.ts               # Redirects un-prefixed URLs to /en or /pt
-public/                    # Static files (logos, images)
+│   ├── [lang]/              # Every page, under /en or /pt
+│   │   ├── layout.tsx       # Root layout: <html lang>, navbar, footer
+│   │   ├── page.tsx         # Homepage
+│   │   ├── about/  complications/  contact/  faq/  glossary/
+│   │   ├── images/  links/  my-story/  treatments/
+│   │   └── stories/         # Patient stories list + [slug] pages
+│   ├── global-not-found.tsx # Site-wide 404 page
+│   ├── sitemap.ts  robots.ts
+│   ├── globals.css          # Theme colours (light/dark), fonts, animations
+│   └── fonts.ts             # Font loading
+├── components/              # Navbar, Footer, simulator, FAQ, glossary terms, …
+├── contexts/                # Language context
+├── data/
+│   ├── pages.ts             # Page registry: titles, descriptions, menu structure
+│   ├── claims.ts  sources.ts  # Behind-the-scenes fact-checking register
+│   ├── stories.ts           # Patient stories (published only with consent)
+│   └── complications.ts  faq.ts  glossary.ts
+├── lib/                     # Metadata helpers, site URL, preference scripts
+├── i18n.ts                  # Supported languages and path helpers
+└── proxy.ts                 # Redirects un-prefixed URLs to /en or /pt
+scripts/check-sources.mjs    # `npm run sources` report
+public/                      # Static files (logos, images)
 ```
 
 ## Working on the site
@@ -113,6 +138,25 @@ public/                    # Static files (logos, images)
 
 - **Text:** every page keeps its text in a `content = { en: {…}, pt: {…} }` object at the top of the file. Always update both languages.
 - **Internal links:** import `Link` from `@/components/LangLink` and write paths without a language (`href="/my-story"`). The `/en` or `/pt` prefix is added automatically.
+
+### Pages and menu
+
+- **Registry:** every page's title, description and menu position live in `src/data/pages.ts`. The navbar, footer, browser-tab titles and sitemap all read from it.
+- **Adding a page:** create the folder under `src/app/[lang]/` with a `page.tsx`, plus a `layout.tsx` containing `export const generateMetadata = metadataFor("<key>")`. Then register it in `pages.ts`.
+
+### Fact-checking (behind the scenes)
+
+Sources are not shown on the site, but every factual claim must be traceable:
+
+1. **Record the claim** in `src/data/claims.ts`, with where it appears on the site.
+2. **Add its sources** to `src/data/sources.ts` and link them from the claim.
+3. **Mark it verified** once checked, with the `verifiedOn` date.
+4. **Run `npm run sources`** to see what is still pending. Before launch, `npm run sources -- --strict` must pass.
+
+### Patient stories
+
+- **Where they live:** stories are in `src/data/stories.ts`.
+- **Consent:** a story is only published if its `consent` field records the person's written permission (date and how it was given).
 
 ### Placeholders
 
@@ -149,13 +193,14 @@ public/                    # Static files (logos, images)
 
 ## Roadmap
 
+- [x] Share buttons (WhatsApp, social media)
+- [x] Font size control for low-vision readers
+- [x] Patient stories pages
+- [x] Contact form (needs a Web3Forms key to go live)
+- [ ] Medical disclaimer and privacy pages
 - [ ] Myths vs. facts section
-- [ ] Share buttons (WhatsApp, social media)
-- [ ] Font size control for low-vision readers
-- [ ] Patient stories page
 - [ ] Simulator based on real night-time photographs
 - [ ] Real images of complications (with clear licensing)
-- [ ] Working contact form
 - [ ] Social sharing preview image
 - [ ] Write and verify all content
 - [ ] Deploy
@@ -168,7 +213,6 @@ Suggestions, corrections and sources are welcome. Please [open an issue](https:/
 
 - **Code:** [MIT License](LICENSE). You are free to reuse the source code.
 - **Content:** [CC BY-NC 4.0](LICENSE-CONTENT.md). Texts, the personal story and original images may be shared and adapted with credit, for non-commercial purposes only.
-
 - **Name and logo:** the "LASIK Reality" name and logo are not covered by either license. All rights reserved.
 
 Third-party images and materials keep their own licenses, as credited where they appear.
