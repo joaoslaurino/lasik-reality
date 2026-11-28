@@ -75,6 +75,21 @@ body {
   font-family: var(--font-sans);
 }
 
+/* Text size control (FontSizeToggle): scales every rem-based size on the page. */
+html[data-font-size="1"] {
+  font-size: 112.5%;
+}
+html[data-font-size="2"] {
+  font-size: 125%;
+}
+
+/* Smooth scrolling for in-page anchors and "back to top" (off for reduced-motion users). */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
 h1,
 h2,
 h3,

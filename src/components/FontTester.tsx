@@ -31,7 +31,7 @@ export default function FontTester() {
   };
 
   return (
-    <div className="fixed bottom-4 right-4 z-[100] font-sans flex flex-col items-end">
+    <div className="fixed bottom-20 right-4 z-[100] font-sans flex flex-col items-end">
       {open && (
         <div className="mb-2 w-72 rounded-xl bg-white shadow-2xl border border-gray-200 p-3">
           <p className="text-xs font-semibold uppercase tracking-wide text-gray-400 mb-2">

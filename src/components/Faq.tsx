@@ -1,27 +1,32 @@
 "use client";
 
+import Link from "@/components/LangLink";
 import { useLang } from "@/contexts/LanguageContext";
 import { faq } from "@/data/faq";
 import { RichText, plainText } from "@/components/Term";
 
 const text = {
-  en: { heading: "Frequently Asked Questions" },
-  pt: { heading: "Perguntas Frequentes" },
+  en: { heading: "Frequently Asked Questions", seeAll: "See all questions" },
+  pt: { heading: "Perguntas Frequentes", seeAll: "Ver todas as perguntas" },
 };
 
 /**
  * FAQ accordion built on native <details>/<summary>: works without JavaScript,
  * is keyboard accessible and its text stays searchable (Ctrl+F, search engines).
- * Also emits schema.org FAQPage data for search engines.
+ *
+ * - `limit`: show only the first N questions plus a link to the full /faq page (homepage teaser).
+ * - `heading`: set to false when the page already has its own title.
+ * The schema.org FAQPage data is emitted only for the full list, to avoid duplicates.
  */
-export default function Faq() {
+export default function Faq({ limit, heading = true }: { limit?: number; heading?: boolean }) {
   const { lang } = useLang();
-  const items = faq[lang];
+  const all = faq[lang];
+  const items = limit ? all.slice(0, limit) : all;
 
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    mainEntity: items.map((item) => ({
+    mainEntity: all.map((item) => ({
       "@type": "Question",
       name: item.q,
       acceptedAnswer: { "@type": "Answer", text: plainText(item.a, lang) },
@@ -30,7 +35,7 @@ export default function Faq() {
 
   return (
     <div>
-      <h2 className="text-3xl font-bold text-ink mb-8">{text[lang].heading}</h2>
+      {heading && <h2 className="text-3xl font-bold text-ink mb-8">{text[lang].heading}</h2>}
       <div className="divide-y divide-line border-y border-line">
         {items.map((item) => (
           <details key={item.q} className="group">
@@ -51,10 +56,17 @@ export default function Faq() {
           </details>
         ))}
       </div>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-      />
+      {limit && all.length > limit && (
+        <Link href="/faq" className="inline-block mt-6 text-sm font-semibold text-brand-ink hover:underline">
+          {text[lang].seeAll} →
+        </Link>
+      )}
+      {!limit && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
+      )}
     </div>
   );
 }

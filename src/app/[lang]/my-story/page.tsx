@@ -3,6 +3,9 @@
 import Link from "@/components/LangLink";
 import { useLang } from "@/contexts/LanguageContext";
 import { PageHeader, Section, Placeholder, ImageSlot } from "@/components/PageParts";
+import ReadingProgress from "@/components/ReadingProgress";
+import Toc from "@/components/Toc";
+import ShareButtons from "@/components/ShareButtons";
 
 const content = {
   en: {
@@ -49,9 +52,17 @@ export default function MyStory() {
 
   return (
     <>
+      <ReadingProgress />
+      <Toc
+        items={[
+          { id: "timeline", label: t.timelineHeading },
+          { id: "photos", label: t.photosHeading },
+          { id: "wish", label: t.wishHeading },
+        ]}
+      />
       <PageHeader title={t.title} intro={t.intro} />
 
-      <Section heading={t.timelineHeading}>
+      <Section id="timeline" heading={t.timelineHeading}>
         <ol className="relative border-l-2 border-brand-ink/30 ml-2 space-y-10">
           {t.timeline.map((item) => (
             <li key={item.phase} className="pl-8 relative">
@@ -64,7 +75,7 @@ export default function MyStory() {
         </ol>
       </Section>
 
-      <Section heading={t.photosHeading} alt>
+      <Section id="photos" heading={t.photosHeading} alt>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
           {[1, 2, 3].map((n) => (
             <ImageSlot key={n} label={`${t.photo} ${n}`} />
@@ -72,7 +83,7 @@ export default function MyStory() {
         </div>
       </Section>
 
-      <Section heading={t.wishHeading}>
+      <Section id="wish" heading={t.wishHeading}>
         <ul className="space-y-3">
           {t.wish.map((w) => (
             <li key={w} className="flex gap-3">
@@ -91,6 +102,9 @@ export default function MyStory() {
         >
           {t.cta}
         </Link>
+        <div className="mt-10 pt-8 border-t border-line">
+          <ShareButtons />
+        </div>
       </Section>
     </>
   );
