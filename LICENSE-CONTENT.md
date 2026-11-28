@@ -8,7 +8,7 @@ The **content** of LASIK Reality is licensed under the
 ## What counts as content
 
 - **Written material:** articles, the personal story, complication and treatment descriptions, FAQ answers, glossary definitions and other text shown on the site. This includes text stored inside source files, such as the `content` objects in pages and the files in `src/data/`.
-- **Original images and graphics:** for example, the logo and the illustrations in `public/` and `img/`.
+- **Original images and graphics** in `public/` and `img/`, except the name and logo (see below).
 
 The **source code** is licensed separately under the MIT License (see [LICENSE](LICENSE)).
 
@@ -21,6 +21,12 @@ The **source code** is licensed separately under the MIT License (see [LICENSE](
 
 - **Attribution:** you must give appropriate credit (for example "LASIK Reality — lasik-reality by João Laurino") and a link to the license, and indicate if changes were made.
 - **NonCommercial:** you may not use the material for commercial purposes.
+
+## Name and logo
+
+The **"LASIK Reality" name and logo** (including all logo files and favicons, such as `img/LASIKReality.png`, `img/logo-*.png`, `public/logo*.png` and `src/app/icon.png`) are **not** covered by this license or by the MIT License. All rights reserved.
+
+You may use them to refer to or link to the project, but not in a way that suggests your work is LASIK Reality or is endorsed by it.
 
 ## Third-party material
 
