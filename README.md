@@ -20,7 +20,7 @@
 
 ## About
 
-**LASIK Reality** is a bilingual (English / Brazilian Portuguese) website about the side of LASIK surgery that rarely comes up in a pre-operative consultation: complications that can last for years, such as halos, starbursts, chronic dry eye, corneal ectasia and persistent pain.
+**LASIK Reality** is a website about the side of LASIK surgery that rarely comes up in a pre-operative consultation: complications that can last for years, such as halos, starbursts, chronic dry eye, corneal ectasia and persistent pain.
 
 The project was started by a LASIK patient living with post-operative complications. It combines that personal account with information drawn from reliable sources, so that anyone considering the procedure can make a **truly informed decision**.
 
